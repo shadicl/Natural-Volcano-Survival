@@ -9,6 +9,13 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] private float normalSpeed = 3f;
 
+    [SerializeField] private float maxHealth = 1f;
+    private float health;
+
+    [SerializeField] private float damageAmount = 5f;
+
+    [SerializeField] private SFXManager sfxManager;
+
     private Rigidbody2D rb;
     private bool isAggro = false;
 
@@ -22,6 +29,11 @@ public class Enemy : MonoBehaviour
         {
             player = playerObject.transform;
         }
+    }
+
+    private void Start()
+    {
+        health = maxHealth;
     }
 
     // Update is called once per frame
@@ -52,6 +64,31 @@ public class Enemy : MonoBehaviour
             velocity.x = 0f;
 
             rb.linearVelocity = velocity;
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            Player player = collision.gameObject.GetComponent<Player>();
+
+            if (player != null && !player.isParrying)
+            {
+                player.TakeDamage(damageAmount);
+                sfxManager.PlayMeteorHit();
+            }
+        }
+    }
+
+    public void TakeDamage(float amount)
+    {
+        health = Mathf.Clamp(health - amount, 0f, 100f);
+
+        if (health <= 0f)
+        {
+            Destroy(gameObject);
         }
     }
 
