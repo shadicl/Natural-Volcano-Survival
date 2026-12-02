@@ -7,8 +7,6 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float aggroRange = 5f;
     [SerializeField] private float aggroSpeed = 6f;
 
-    [SerializeField] private float normalSpeed = 3f;
-
     [SerializeField] private float maxHealth = 1f;
     private float health;
 

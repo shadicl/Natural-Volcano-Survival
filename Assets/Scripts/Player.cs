@@ -173,9 +173,9 @@ public class Player : MonoBehaviour
 
         GameObject theObject = collision.gameObject;
 
-        if (!theObject.GetComponent<Meteor>() && !theObject.GetComponent<Enemy>())
+        if (!theObject.GetComponent<Meteor>() && !theObject.GetComponent<Enemy>() && !theObject.GetComponent<Projectile>())
         {
-            print("Object is not a meteor or enemy");
+            print("Object is not a meteor, enemy, or projectile.");
             return;
         }
 

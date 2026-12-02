@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 6935124273884162807}
   - component: {fileID: 447405192062415236}
   - component: {fileID: -6735420870315355282}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Magma Cube
-  m_TagString: Untagged
+  m_TagString: Chaser
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -177,7 +177,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   aggroRange: 20
   aggroSpeed: 6
-  normalSpeed: 3
   maxHealth: 1
   damageAmount: 5
   sfxManager: {fileID: 0}

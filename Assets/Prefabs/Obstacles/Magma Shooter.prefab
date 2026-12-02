@@ -13,9 +13,10 @@ GameObject:
   - component: {fileID: 4331217842983620841}
   - component: {fileID: 1545146207011234615}
   - component: {fileID: 762264082108209799}
-  m_Layer: 0
+  - component: {fileID: 7521951109738889852}
+  m_Layer: 8
   m_Name: Magma Shooter
-  m_TagString: Untagged
+  m_TagString: Shooter
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -177,7 +178,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   aggroRange: 0
   aggroSpeed: 0
-  normalSpeed: 0
   maxHealth: 1
   damageAmount: 5
   sfxManager: {fileID: 0}
+--- !u!114 &7521951109738889852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4368710464154830054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 770e87ab719ea9b4888ea29f8e1a7bfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  projectilePrefab: {fileID: 1930080540490319308, guid: fa804b8a1c74f3c45b1ec43c2bfb89b4, type: 3}
+  attackCooldown: 2
+  shootRange: 20

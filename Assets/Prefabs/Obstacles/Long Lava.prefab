@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 7171982937317477318}
   - component: {fileID: 5435068993395947441}
   - component: {fileID: 3076703127454465306}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Long Lava
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

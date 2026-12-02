@@ -722,6 +722,7 @@ MonoBehaviour:
   - {fileID: 6131526921604112622, guid: d6fd19e541829a545873445d999c3296, type: 3}
   - {fileID: 8866994815538075905, guid: d7bee67b552efeb449ce3f35c35a6278, type: 3}
   - {fileID: 1434762591056186825, guid: e52800a5dfa5d6a479674adb982075ab, type: 3}
+  - {fileID: 4368710464154830054, guid: db95549a017a52144b71e1b9692c18ed, type: 3}
   floor: {fileID: 221310600}
   obstacleCount: 25
   minDistance: 20
@@ -3346,7 +3347,7 @@ GameObject:
   - component: {fileID: 1277823221}
   - component: {fileID: 1277823220}
   - component: {fileID: 1277823223}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -4341,7 +4342,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1638197584}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5349,7 +5350,7 @@ GameObject:
   - component: {fileID: 1998737386}
   - component: {fileID: 1998737388}
   - component: {fileID: 1998737389}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
