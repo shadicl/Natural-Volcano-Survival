@@ -4603,7 +4603,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26c4ee916f04b2747935374de6f0a769, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 20
+  maxHealth: 100
   hitbox: {fileID: 201347147}
   playerSpawn: {fileID: 1420710478}
   healthBar: {fileID: 1165617679}
