@@ -5350,6 +5350,7 @@ GameObject:
   - component: {fileID: 1998737386}
   - component: {fileID: 1998737388}
   - component: {fileID: 1998737389}
+  - component: {fileID: 1998737390}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -5526,7 +5527,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.24, y: 0.3}
+    oldSize: {x: 0.96, y: 1.2}
     newSize: {x: 0.24, y: 0.3}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -5552,6 +5553,28 @@ MonoBehaviour:
   flashDuration: 0.5
   parryInitiate: {fileID: 802349911}
   parrySuccess: {fileID: 1503815629}
+--- !u!95 &1998737390
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998737383}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f22c405260f49564da9051b60412b7a9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2108397583
 GameObject:
   m_ObjectHideFlags: 0

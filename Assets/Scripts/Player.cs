@@ -42,6 +42,9 @@ public class Player : MonoBehaviour
 
     private Rigidbody2D rb;
 
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
+
     float horizontal;
     float vertical;
 
@@ -61,6 +64,9 @@ public class Player : MonoBehaviour
         healthBar.UpdateHealth(health, maxHealth);
 
         sfxManager = FindFirstObjectByType<SFXManager>();
+
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void Update()
@@ -132,6 +138,20 @@ public class Player : MonoBehaviour
         bool isMoving = horizontal != 0f;
         bool isSprinting = Input.GetKey(KeyCode.LeftShift) && sprintBar.image.fillAmount > 0f;
 
+        animator.SetBool("IsMoving", horizontal != 0);
+
+        // Animation Check
+
+        if (horizontal > 0)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else if (horizontal < 0)
+        {
+            spriteRenderer.flipX = true;
+        }
+
+        // SFX Controller
         if (!isMoving || !isGrounded)
         {
             sfxManager.StopWalkRunSFXs();
