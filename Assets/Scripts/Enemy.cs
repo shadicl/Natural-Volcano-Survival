@@ -16,10 +16,12 @@ public class Enemy : MonoBehaviour
 
     private Rigidbody2D rb;
     private bool isAggro = false;
+    private SpriteRenderer spriteRenderer;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
 
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
@@ -50,6 +52,8 @@ public class Enemy : MonoBehaviour
         if (isAggro)
         {
             float directionX = Mathf.Sign(player.position.x - rb.position.x);
+
+            spriteRenderer.flipX = directionX > 0f;
 
             Vector2 velocity = rb.linearVelocity;
             velocity.x = directionX * aggroSpeed;
