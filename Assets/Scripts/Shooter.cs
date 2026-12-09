@@ -4,6 +4,7 @@ public class Shooter : MonoBehaviour
 {
 
     [SerializeField] private GameObject projectilePrefab;
+    [SerializeField] private GameObject firePoint;
 
     [SerializeField] private float attackCooldown = 2f;
     [SerializeField] private float shootRange = 20f;
@@ -11,12 +12,13 @@ public class Shooter : MonoBehaviour
     private Transform player;
     private float nextAttackTime = 0f;
 
-
+    private SpriteRenderer spriteRenderer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = GameObject.FindWithTag("Player").transform;
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -28,6 +30,18 @@ public class Shooter : MonoBehaviour
             return;
         }
 
+        // Sprite Flip Check
+
+        if (player.position.x < transform.position.x)
+        {
+            spriteRenderer.flipX = true;
+        }
+        else if (player.position.x > transform.position.x)
+        {
+            spriteRenderer.flipX = false;
+        }
+
+        // Distance check (shoot)
         float distance = Vector2.Distance(transform.position, player.position);
 
         if (distance <= shootRange)
@@ -43,6 +57,6 @@ public class Shooter : MonoBehaviour
 
     private void Shoot()
     {
-        Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+        Instantiate(projectilePrefab, firePoint.transform.position, Quaternion.identity);
     }
 }

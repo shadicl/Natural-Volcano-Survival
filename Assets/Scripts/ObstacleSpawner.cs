@@ -22,8 +22,9 @@ public class ObstacleController : MonoBehaviour
 
         Collider2D floorCollider = floor.GetComponent<Collider2D>();
 
-        float currentX = floor.position.x - floor.localScale.x / 2f + startingOffset;
+        float currentX = floorCollider.bounds.min.x / 2f + startingOffset;
         float floorTop = floorCollider.bounds.max.y;
+        float floorEnd = floorCollider.bounds.max.x;
 
         for (int i = 0; i < obstacleCount; i++)
         {
@@ -31,6 +32,11 @@ public class ObstacleController : MonoBehaviour
 
             float distance = Random.Range(minDistance, maxDistance);
             currentX += distance;
+
+            if (currentX > floorEnd)
+            {
+                break;
+            }
 
             GameObject obstacle = Instantiate(
                 obstacles[randomIndex],

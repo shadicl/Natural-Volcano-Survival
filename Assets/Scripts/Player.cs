@@ -80,6 +80,8 @@ public class Player : MonoBehaviour
             groundCheckRadius,
             groundLayer);
 
+        animator.SetBool("IsGrounded", isGrounded);
+
         // Movement
         if (Input.GetKey(KeyCode.A))
         {

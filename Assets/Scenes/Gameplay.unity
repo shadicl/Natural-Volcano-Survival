@@ -600,12 +600,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f0a50b5a7ab39ca4eab218fbd910a33a, type: 3}
   m_Color: {r: 0.4811321, g: 0.4811321, b: 0.4811321, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_DrawMode: 2
+  m_Size: {x: 1025.08, y: 11.38}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -621,7 +621,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 508.9, y: -9.33, z: 0}
-  m_LocalScale: {x: 1025.08, y: 11.38, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -665,11 +665,11 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
+    newSize: {x: 1025.08, y: 11.38}
     adaptiveTilingThreshold: 0.5
-    drawMode: 0
+    drawMode: 2
     adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_AutoTiling: 1
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
 --- !u!1 &237376946
@@ -719,10 +719,9 @@ MonoBehaviour:
   obstacles:
   - {fileID: 2601337903432498301, guid: 88c5e51ee14766d46aec09ba4aa41cb9, type: 3}
   - {fileID: 6131526921604112622, guid: 2b2b8234bbd4e8a498eb832deae671ec, type: 3}
-  - {fileID: 6131526921604112622, guid: d6fd19e541829a545873445d999c3296, type: 3}
   - {fileID: 5485131006312930915, guid: e275348afb6db7e4aa0d9238bdd343a8, type: 3}
   - {fileID: 1434762591056186825, guid: e52800a5dfa5d6a479674adb982075ab, type: 3}
-  - {fileID: 4368710464154830054, guid: db95549a017a52144b71e1b9692c18ed, type: 3}
+  - {fileID: 4331961169306137851, guid: 7008f617cb52fc24f9261e857517f4fb, type: 3}
   floor: {fileID: 221310600}
   obstacleCount: 25
   minDistance: 20
@@ -4603,7 +4602,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26c4ee916f04b2747935374de6f0a769, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 100
+  maxHealth: 60
   hitbox: {fileID: 201347147}
   playerSpawn: {fileID: 1420710478}
   healthBar: {fileID: 1165617679}
