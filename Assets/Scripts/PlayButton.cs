@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayButton : MonoBehaviour
 {
@@ -8,6 +7,6 @@ public class PlayButton : MonoBehaviour
     public void PlayGame()
     {
         sfxManager.PlayVolcanoSelectSFX();
-        SceneManager.LoadScene("Gameplay");
+        SceneLoader.LoadScene("Gameplay");
     }
 }

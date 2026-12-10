@@ -13,6 +13,7 @@ public class Volcano : MonoBehaviour
     [SerializeField] private HealthBar healthBar;
     [SerializeField] private MeteorSpawner meteorSpawner;
     [SerializeField] private VictoryUI victoryUI;
+    [SerializeField] private ObstacleController obstacleController;
 
     [SerializeField] private SFXManager sfxManager;
     [SerializeField] private AudioSource music;
@@ -27,6 +28,7 @@ public class Volcano : MonoBehaviour
     {
         health = Mathf.Clamp(health - damage, 0, maxHealth);
         UpdateStatus();
+        obstacleController.RegenerateObstacles();
 
         print("Volcano health: " + health);
     }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class ObstacleController : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class ObstacleController : MonoBehaviour
     [SerializeField] private float minDistance = 20f;
     [SerializeField] private float maxDistance = 30f;
     [SerializeField] private float startingOffset = 10f;
+
+    private List<GameObject> spawnedObstacles = new List<GameObject>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -44,6 +47,8 @@ public class ObstacleController : MonoBehaviour
                 Quaternion.identity
             );
 
+            spawnedObstacles.Add(obstacle);
+
             SpriteRenderer sprite = obstacle.GetComponent<SpriteRenderer>();
 
             if (sprite != null)
@@ -53,5 +58,21 @@ public class ObstacleController : MonoBehaviour
                 obstacle.transform.position += new Vector3(0, halfHeight, 0);
             }
         }
+    }
+
+    private void ClearObstacles()
+    {
+        foreach (GameObject obstacle in spawnedObstacles)
+        {
+            Destroy(obstacle);
+        }
+
+        spawnedObstacles.Clear();
+    }
+
+    public void RegenerateObstacles()
+    {
+        ClearObstacles();
+        SpawnObstacles();
     }
 }

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class VictoryUI : MonoBehaviour
 {
@@ -16,14 +15,14 @@ public class VictoryUI : MonoBehaviour
     {
         sfxManager.PlayVolcanoSelectSFX();
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Gameplay");
+        SceneLoader.LoadScene("Gameplay");
     }
 
     public void BackToMainMenu()
     {
         sfxManager.PlayVolcanoSelectSFX();
         Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenu");
+        SceneLoader.LoadScene("MainMenu");
     }
 
     public void Exit()
