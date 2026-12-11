@@ -17,11 +17,13 @@ public class Parry : MonoBehaviour
     private Color originalColor;
 
     private Coroutine parryCoroutine;
+    private Animator animator;
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         originalColor = spriteRenderer.color;
+        animator = GetComponent<Animator>();
     }
 
     public void TryParry()
@@ -31,6 +33,8 @@ public class Parry : MonoBehaviour
         {
             return;
         }
+
+        animator.SetBool("IsParrying", true);
 
         parryInitiate.Play();
         parryCoroutine = StartCoroutine(ParryCoroutine());
@@ -68,6 +72,8 @@ public class Parry : MonoBehaviour
 
         yield return new WaitForSeconds(parryDuration);
 
+        animator.SetBool("IsParrying", false);
+
         player.isParrying = false;
 
         yield return new WaitForSeconds(parryCooldown);
@@ -89,6 +95,10 @@ public class Parry : MonoBehaviour
             StopCoroutine(parryCoroutine);
             parryCoroutine = null;
         }
+
+        animator.SetBool("IsParrying", false);
+        // animator.SetTrigger("ParrySuccess");
+        animator.Play("PlayerParrySuccess", 0, 0f);
 
         parrySuccess.Play();
 
