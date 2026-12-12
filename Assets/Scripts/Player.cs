@@ -45,6 +45,8 @@ public class Player : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
 
+    [SerializeField] private GameObject gameOverUI;
+
     float horizontal;
     float vertical;
 
@@ -182,6 +184,18 @@ public class Player : MonoBehaviour
         health -= damage;
         health = Mathf.Clamp(health, 0, maxHealth);
         healthBar.UpdateHealth(health, maxHealth);
+
+        if (health <= 0)
+        {
+            DisplayDeath();
+        }
+    }
+
+    private void DisplayDeath()
+    {
+        Time.timeScale = 0f;
+        gameOverUI.SetActive(true);
+
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
