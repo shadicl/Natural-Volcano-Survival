@@ -53,9 +53,9 @@ public class ObstacleController : MonoBehaviour
 
             if (sprite != null)
             {
-                float halfHeight = sprite.bounds.extents.y;
+                float verticalOffset = floorTop - sprite.bounds.min.y;
 
-                obstacle.transform.position += new Vector3(0, halfHeight, 0);
+                obstacle.transform.position += new Vector3(0, verticalOffset, 0);
             }
         }
     }

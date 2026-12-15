@@ -215,6 +215,14 @@ public class Player : MonoBehaviour
             return;
         }
 
+        Enemy enemy = theObject.GetComponent<Enemy>();
+
+        if (enemy != null && !enemy.canBeParried)
+        {
+            print("Cannot be parried");
+            return;
+        }
+
         parryScript.SuccessfulParry();
         Destroy(theObject);
     }

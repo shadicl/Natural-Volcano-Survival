@@ -13,6 +13,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float damageAmount = 5f;
 
     [SerializeField] private SFXManager sfxManager;
+    public bool canBeParried = true;
 
     private Rigidbody2D rb;
     private bool isAggro = false;
