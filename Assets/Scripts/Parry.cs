@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Parry : MonoBehaviour
 {
@@ -12,6 +13,9 @@ public class Parry : MonoBehaviour
 
     [SerializeField] private AudioSource parryInitiate;
     [SerializeField] private AudioSource parrySuccess;
+
+    [SerializeField] private GameObject cooldownUI;
+    [SerializeField] private Image cooldownBar;
 
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
@@ -45,6 +49,27 @@ public class Parry : MonoBehaviour
         StartCoroutine(FlashCoroutine(color));
     }
 
+    private IEnumerator CooldownCoroutine()
+    {
+        float elaspedTime = 0f;
+
+        cooldownBar.fillAmount = 0f;
+
+        while (elaspedTime < parryCooldown)
+        {
+            elaspedTime += Time.deltaTime;
+
+            cooldownBar.fillAmount = Mathf.Clamp01(elaspedTime / parryCooldown);
+
+            yield return null;
+        }
+
+        cooldownBar.fillAmount = 1f;
+        player.canParry = true;
+        cooldownUI.SetActive(false);
+        parryCoroutine = null;
+    }
+
     private IEnumerator FlashCoroutine(Color c)
     {
         spriteRenderer.color = c;
@@ -75,11 +100,9 @@ public class Parry : MonoBehaviour
         animator.SetBool("IsParrying", false);
 
         player.isParrying = false;
+        cooldownUI.SetActive(true);
 
-        yield return new WaitForSeconds(parryCooldown);
-
-        player.canParry = true;
-        parryCoroutine = null;
+        yield return CooldownCoroutine();
     }
 
     public void SuccessfulParry()

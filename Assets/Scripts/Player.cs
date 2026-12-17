@@ -45,7 +45,9 @@ public class Player : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
 
+    [SerializeField] private AudioSource gameplayMusic;
     [SerializeField] private GameObject gameOverUI;
+    [SerializeField] private AudioSource gameOverMusic;
 
     float horizontal;
     float vertical;
@@ -73,6 +75,12 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+
+        if (Time.timeScale == 0f || health <= 0)
+        {
+            return;
+        }
+
         moveAmount = horizontal * moveSpeed * Time.deltaTime;
         transform.position += new Vector3(moveAmount, 0f, 0f);
 
@@ -156,17 +164,21 @@ public class Player : MonoBehaviour
         }
 
         // SFX Controller
-        if (!isMoving || !isGrounded)
+
+        if (health > 0)
         {
-            sfxManager.StopWalkRunSFXs();
-        }
-        else if (isSprinting)
-        {
-            sfxManager.PlayRunSFX();
-        }
-        else
-        {
-            sfxManager.PlayWalkSFX();
+            if (!isMoving || !isGrounded)
+            {
+                sfxManager.StopWalkRunSFXs();
+            }
+            else if (isSprinting)
+            {
+                sfxManager.PlayRunSFX();
+            }
+            else
+            {
+                sfxManager.PlayWalkSFX();
+            }
         }
 
         // Parrying
@@ -195,7 +207,8 @@ public class Player : MonoBehaviour
     {
         Time.timeScale = 0f;
         gameOverUI.SetActive(true);
-
+        gameplayMusic.Stop();
+        gameOverMusic.Play();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
