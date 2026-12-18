@@ -26,6 +26,7 @@ public class Volcano : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        sfxManager.PlayVolcanoHitSFX();
         health = Mathf.Clamp(health - damage, 0, maxHealth);
         UpdateStatus();
         obstacleController.RegenerateObstacles();

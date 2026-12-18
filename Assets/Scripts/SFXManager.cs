@@ -10,6 +10,7 @@ public class SFXManager : MonoBehaviour
     [SerializeField] private AudioSource jumpSFX;
     [SerializeField] private AudioSource victorySFX;
     [SerializeField] private AudioSource volcanoSelectSFX;
+    [SerializeField] private AudioSource volcanoHit;
 
    public void PlayMeteorHit()
    {
@@ -60,5 +61,10 @@ public class SFXManager : MonoBehaviour
     public void PlayVolcanoSelectSFX()
     {
         volcanoSelectSFX.Play();
+    }
+
+    public void PlayVolcanoHitSFX()
+    {
+        volcanoHit.Play();
     }
 }

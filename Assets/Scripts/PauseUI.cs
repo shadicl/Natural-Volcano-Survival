@@ -7,6 +7,8 @@ public class PauseUI : MonoBehaviour
     [SerializeField] private SFXManager sfxManager;
     [SerializeField] private GameObject pauseMenu;
 
+    [SerializeField] private AudioSource gameplayMusic;
+
     private bool isPaused = false;
 
     private void Update()
@@ -29,6 +31,7 @@ public class PauseUI : MonoBehaviour
 
     public void Enable()
     {
+        gameplayMusic.Pause();
         Time.timeScale = 0f;
         pauseMenu.SetActive(true);
         isPaused = true;
@@ -36,6 +39,7 @@ public class PauseUI : MonoBehaviour
 
     public void Resume()
     {
+        gameplayMusic.Play();
         Time.timeScale = 1f;
         pauseMenu.SetActive(false);
         isPaused = false;
@@ -59,11 +63,6 @@ public class PauseUI : MonoBehaviour
     public void Exit()
     {
         sfxManager.PlayVolcanoSelectSFX();
-
-        #if UNITY_EDITOR
-                UnityEditor.EditorApplication.isPlaying = false;
-        #else
-                    Application.Quit();
-        #endif
+        QuitFunction.QuitGame();
     }
 }

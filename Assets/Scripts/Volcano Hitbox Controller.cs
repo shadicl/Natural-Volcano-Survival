@@ -2,13 +2,8 @@ using UnityEngine;
 
 public class VolcanoHitboxController : MonoBehaviour
 {
-    private Volcano volcano;
+    [SerializeField] private Volcano volcano;
     public float damage = 20f;
-
-    private void Awake()
-    {
-        volcano = GetComponentInParent<Volcano>();
-    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
