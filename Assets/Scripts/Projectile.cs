@@ -7,11 +7,15 @@ public class Projectile : MonoBehaviour
     [SerializeField] private float speed = 10f;
     [SerializeField] private float lifeTime = 5f;
 
+    private SFXManager sfxManager;
+
     private Rigidbody2D rb;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        sfxManager = FindFirstObjectByType<SFXManager>();
 
         GameObject player = GameObject.FindWithTag("Player");
 
@@ -32,6 +36,7 @@ public class Projectile : MonoBehaviour
             if (player != null && !player.isParrying)
             {
                 player.TakeDamage(damage);
+                sfxManager.PlayMeteorHit();
                 Destroy(gameObject);
             }
         }

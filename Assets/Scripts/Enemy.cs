@@ -12,7 +12,7 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] private float damageAmount = 5f;
 
-    [SerializeField] private SFXManager sfxManager;
+    private SFXManager sfxManager;
     public bool canBeParried = true;
 
     private Rigidbody2D rb;
@@ -23,6 +23,8 @@ public class Enemy : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+
+        sfxManager = FindFirstObjectByType<SFXManager>();
 
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
